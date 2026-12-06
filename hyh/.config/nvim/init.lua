@@ -12,4 +12,5 @@ vim.lsp.enable({
     'ruff',
     'rust_analyzer',
     'ty',
+    'gopls',
 })

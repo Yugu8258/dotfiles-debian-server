@@ -3,7 +3,7 @@
 -- Treesitter. Neovim only bundles parsers for c, lua, markdown, vim, vimdoc and
 -- query; nvim-treesitter installs the rest. Needs `tree-sitter` CLI and a C compiler.
 -- See `:help treesitter-highlight` and `:checkhealth nvim-treesitter`
-local ts_langs = { 'bash', 'make', 'python' }
+local ts_langs = { 'bash', 'make', 'python', 'go', 'rust' }
 require('nvim-treesitter').install(ts_langs)
 vim.api.nvim_create_autocmd('PackChanged', {
     desc = 'Update parsers when nvim-treesitter is updated',
