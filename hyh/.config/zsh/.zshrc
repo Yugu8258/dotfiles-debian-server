@@ -115,6 +115,8 @@ source "$ZDOTDIR/plugins.zsh"
 # Prompt/theme
 source "$ZDOTDIR/prompt.zsh"
 
+# Go environment
+[[ -f "$ZDOTDIR/go.zsh" ]] && source "$ZDOTDIR/go.zsh"
 
 # =========================================================
 # User Custom Configurations
