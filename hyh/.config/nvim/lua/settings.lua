@@ -105,6 +105,27 @@ vim.g.c_syntax_for_h = 1
 -- The server binary itself must be on $PATH. See `:help lsp-quickstart`
 -- and `:checkhealth vim.lsp` to see what's running.
 
+-- Configure lua_ls so it knows about the LuaJIT runtime and Neovim's runtime
+-- files, and treats `vim` as a global. Without this, lua_ls flags built-in
+-- globals like `string` as undefined.
+vim.lsp.config('lua_ls', {
+    settings = {
+        Lua = {
+            runtime = {
+                version = 'LuaJIT',
+            },
+            workspace = {
+                checkThirdParty = false,
+                library = vim.api.nvim_get_runtime_file('', true),
+            },
+            diagnostics = {
+                globals = { 'vim' },
+            },
+            telemetry = { enable = false },
+        },
+    },
+})
+
 vim.lsp.enable { 'clangd', 'lua_ls', 'ruff', 'ty' }
 
 -- Highlight the first item in the completion menu, but don't insert it until accepted.
@@ -156,7 +177,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
                     end
                     -- InsertCharPre runs before the typed character is in the line
                     local col = vim.api.nvim_win_get_cursor(0)[2]
-                    local text = vim.api.nvim_get_current_line():sub(1, col) .. vim.v.char
+                    ---@diagnostic disable: undefined-global
+                    local text = string.sub(vim.api.nvim_get_current_line(), 1, col) .. vim.v.char
                     local word = text:match '[%a_][%w_]*$'
                     if word and #word >= 4 then
                         vim.schedule(vim.lsp.completion.get)
