@@ -182,5 +182,3 @@ snacks.nvim、neovim-ayu、gitsigns.nvim、plenary.nvim、telescope.nvim、nvim-
 - `virt-column` 在 `VimEnter` 后 setup，若首个 buffer 为特殊 ft 不影响后续 buffer。
 - `rainbow-delimiters` 不提供 `setup()`；高亮组由 `ui.lua` 定义并在 `ColorScheme` 时重应用。
 
-以上为完整 .md 内容，保存为 ~/.config/nvim/README.md 即可。
-
