@@ -1,44 +1,17 @@
--- [[ Snippets ]]
--- Type a trigger word, then <C-j> to expand. <Tab>/<S-Tab> jump between placeholders.
--- Body uses LSP snippet syntax: $1, ${1:default}, $0 = final cursor position.
--- A body can also be a function returning that string, for dynamic text.
--- See `:help vim.snippet`.
-
-local mit = [[
-MIT License
-
-Copyright (c) %s Richard van der Oost
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.]]
+-- 输入触发词后 <C-j> 展开. <Tab>/<S-Tab> 在占位符间跳转.
+-- 正文使用 LSP snippet 语法: $1、${1:default}、$0 = 最终光标位置.
+-- 正文也可以是返回该字符串的函数, 用于动态文本.
+-- 见 `:help vim.snippet`.
 
 local snippets = {
     c = {
         main = 'int main(void) {\n\t$0\n\n\treturn 0;\n}',
         ['for'] = 'for (size_t $1 = 0; $1 < $2; ++$1) {\n\t$0\n}',
-        -- Uppercased file stem, with anything non-alphanumeric turned into an
-        -- underscore: plt.h -> PLT, my-plt.h -> MY_PLT
+        -- 文件名去扩展名后转大写, 非字母数字转下划线: plt.h -> PLT，my-plt.h -> MY_PLT
         guard = function()
             local stem = vim.fn.expand('%:t:r'):gsub('[^%w]', '_'):upper()
             return ('#ifndef _%s_H\n#define _%s_H\n\n$0\n\n#endif // _%s_H'):format(
-                stem,
-                stem,
-                stem
+                stem, stem, stem
             )
         end,
     },

@@ -1,13 +1,11 @@
--- ~/.config/nvim/lua/ui.lua
--- UI appearance, theme overrides, popup styling, rainbow delimiters,
--- indent guides, column guide, and statusline.
--- Palette: Ayu Mirage (https://github.com/ayu-theme)
+-- 外观: 配色、弹窗、rainbow、indent、virt-column、lualine.
+-- 调色板: Ayu Mirage (https://github.com/ayu-theme)
 
--- 1. Colorscheme (`ayu mirage`) with refined overrides
+-- 1. 配色方案 (ayu mirage) 与覆盖
 require('ayu').setup {
     mirage = true,
     overrides = {
-        -- Base backgrounds
+        -- 基础背景
         Normal = { bg = vim.g.neovide and '#1F2430' or 'None' },
         NormalNC = { bg = vim.g.neovide and '#1F2430' or 'None' },
         NormalFloat = { bg = vim.g.neovide and '#232834' or 'None' },
@@ -15,29 +13,29 @@ require('ayu').setup {
         Folded = { bg = '#232834', fg = '#5C6773' },
         FoldColumn = { bg = 'None', fg = '#5C6773' },
 
-        -- Line numbers and cursorline
+        -- 行号与光标行
         CursorLineNr = { fg = '#FFA759', bg = 'None', bold = true },
         LineNrAbove = { fg = '#5C6773', bg = 'None' },
         LineNrBelow = { fg = '#5C6773', bg = 'None' },
         LineNr = { fg = '#707A8C', bg = 'None' },
         CursorLine = { bg = '#283040' },
 
-        -- Search and visual selection
+        -- 搜索与选区
         Search = { bg = '#3A4A66', fg = '#FFCC66' },
         IncSearch = { bg = '#FFCC66', fg = '#1F2430', bold = true },
         CurSearch = { bg = '#FFA759', fg = '#1F2430', bold = true },
         Visual = { bg = '#33415E' },
         VisualNOS = { bg = '#2A3448' },
 
-        -- Splits and separators
+        -- 分屏分隔
         WinSeparator = { fg = '#33415E' },
         VertSplit = { fg = '#33415E' },
 
-        -- Diagnostics with Ayu Mirage tones
+        -- 诊断 (Ayu Mirage 色调)
         DiagnosticError = { fg = '#F28779' },
         DiagnosticWarn = { fg = '#FFD580' },
         DiagnosticInfo = { fg = '#73D0FF' },
-        DagnosticHint = { fg = '#95E6CB' },
+        DiagnosticHint = { fg = '#95E6CB' }, -- 修复：原拼写 DagnosticHint
         DiagnosticVirtualTextError = { fg = '#F28779', bg = 'None', italic = true },
         DiagnosticVirtualTextWarn = { fg = '#FFD580', bg = 'None', italic = true },
         DiagnosticVirtualTextInfo = { fg = '#73D0FF', bg = 'None', italic = true },
@@ -50,40 +48,37 @@ require('ayu').setup {
 }
 vim.cmd.colorscheme 'ayu'
 
--- 2. Completion popup menu and floating window styling
+-- 2. 补全弹窗与浮窗样式
+-- 注意: completeopt 在此统一设置为 noselect (不预选但可插入),
+-- settings.lua 不再重复设置.
 vim.opt.completeopt = { 'menuone', 'noselect', 'popup' }
-vim.opt.pumheight = 12          -- Max visible items in popup menu
-vim.opt.pumwidth = 25           -- Minimum width of popup menu
-vim.opt.pumblend = 0            -- Opacity (0 = opaque, 10-15 = subtle translucency)
-vim.opt.winblend = 0            -- Floating window opacity
-vim.o.winborder = 'rounded'     -- Rounded border for floating windows
+vim.opt.pumheight = 12
+vim.opt.pumwidth = 25
+vim.opt.pumblend = 0
+vim.opt.winblend = 0
+vim.o.winborder = 'rounded'
 pcall(function()
-    vim.o.pumborder = 'rounded' -- Rounded border for completion menu when supported
+    vim.o.pumborder = 'rounded'
 end)
 
 local function apply_pmenu_hl()
-    -- Base menu (Ayu Mirage popup background)
     vim.api.nvim_set_hl(0, 'Pmenu', { bg = '#232834', fg = '#CBCCC6' })
     vim.api.nvim_set_hl(0, 'PmenuSel', { bg = '#33415E', fg = '#FFCC66', bold = true })
     vim.api.nvim_set_hl(0, 'PmenuSbar', { bg = '#232834' })
     vim.api.nvim_set_hl(0, 'PmenuThumb', { bg = '#5C6773' })
 
-    -- Borders
     vim.api.nvim_set_hl(0, 'PmenuBorder', { bg = '#232834', fg = '#5C6773' })
     vim.api.nvim_set_hl(0, 'FloatBorder', { bg = '#232834', fg = '#5C6773' })
     vim.api.nvim_set_hl(0, 'FloatTitle', { bg = '#232834', fg = '#FFCC66', bold = true })
 
-    -- Match highlighting (the typed prefix inside candidates)
     vim.api.nvim_set_hl(0, 'PmenuMatch', { fg = '#73D0FF', bold = true })
     vim.api.nvim_set_hl(0, 'PmenuMatchSel', { fg = '#FFCC66', bold = true })
 
-    -- Item kind / extra text
     vim.api.nvim_set_hl(0, 'PmenuKind', { fg = '#D4BFFF', italic = true })
     vim.api.nvim_set_hl(0, 'PmenuKindSel', { fg = '#D4BFFF', italic = true, bold = true })
     vim.api.nvim_set_hl(0, 'PmenuExtra', { fg = '#707A8C' })
     vim.api.nvim_set_hl(0, 'PmenuExtraSel', { fg = '#95E6CB', italic = true })
 
-    -- Floating window background
     vim.api.nvim_set_hl(0, 'NormalFloat', { bg = vim.g.neovide and '#232834' or 'None' })
 end
 
@@ -96,7 +91,7 @@ vim.api.nvim_create_autocmd('ColorScheme', {
     callback = apply_pmenu_hl,
 })
 
--- 3. Rainbow delimiters highlights (Ayu Mirage palette)
+-- 3. Rainbow delimiters 高亮 (Ayu Mirage 调色板) 并实际 setup 插件
 local function apply_rainbow_delimiters_hl()
     local palette = {
         orange = '#FFA759',
@@ -117,20 +112,16 @@ local function apply_rainbow_delimiters_hl()
     vim.api.nvim_set_hl(0, 'RainbowDelimiterCyan', { fg = palette.cyan })
 end
 
+apply_rainbow_delimiters_hl()
+
 local rainbow_group = vim.api.nvim_create_augroup('user-rainbow-delimiters', { clear = true })
-vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
-    desc = 'Apply rainbow delimiter highlights when opening a buffer',
-    group = rainbow_group,
-    once = true,
-    callback = apply_rainbow_delimiters_hl,
-})
 vim.api.nvim_create_autocmd('ColorScheme', {
     desc = 'Re-apply rainbow delimiter highlights after colorscheme changes',
     group = rainbow_group,
     callback = apply_rainbow_delimiters_hl,
 })
 
--- 4. Indent guides (`snacks.nvim`, indent module only)
+-- 4. 缩进引导线 (snacks.nvim, 仅 indent 模块)
 local ok_snacks, snacks = pcall(require, 'snacks')
 if ok_snacks then
     snacks.setup {
@@ -139,18 +130,15 @@ if ok_snacks then
             char = '│',
             scope = {
                 enabled = true,
-                -- Highlight the current scope line with a brighter color
                 char = '│',
             },
-            chunk = {
-                enabled = false,
-            },
+            chunk = { enabled = false },
             animate = {
                 enabled = true,
                 duration = { step = 15, total = 200 },
             },
         },
-        -- Explicitly disable unused modules to avoid unintended side effects
+        -- 显式禁用未用模块, 避免副作用
         dashboard = { enabled = false },
         picker = { enabled = false },
         explorer = { enabled = false },
@@ -163,22 +151,20 @@ if ok_snacks then
     }
 end
 
--- 5. Virtual column guide at column 120 (`virt-column.nvim`)
-local virt_column_group = vim.api.nvim_create_augroup('user-virt-column', { clear = true })
-vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
-    desc = 'Setup virt-column when opening a buffer',
-    group = virt_column_group,
+-- 5. 虚拟列引导线 (virt-column.nvim, 第 120 列)
+-- 使用 VimEnter 而非 BufReadPost+once, 避免首个 buffer 为特殊 ft 时被跳过.
+vim.api.nvim_create_autocmd('VimEnter', {
+    desc = 'Setup virt-column after startup',
+    group = vim.api.nvim_create_augroup('user-virt-column', { clear = true }),
     once = true,
     callback = function()
-        -- Safely load plugin so startup is never blocked on failure
         local ok, virt_column = pcall(require, 'virt-column')
         if not ok then
             return
         end
 
         virt_column.setup {
-            -- Column guide at character 120 matching textwidth = 120
-            virtcolumn = '120',
+            virtcolumn = '120', -- 与 textwidth = 120 对应
             char = '│',
             highlight = 'NonText',
             exclude = {
@@ -204,7 +190,7 @@ vim.api.nvim_create_autocmd({ 'BufReadPost', 'BufNewFile' }, {
     end,
 })
 
--- 6. Statusline (`lualine.nvim`)
+-- 6. 状态栏 (lualine.nvim), 延迟到 VimEnter 后加载
 local function setup_lualine()
     local ok_icons, devicons = pcall(require, 'nvim-web-devicons')
     if ok_icons then
@@ -216,7 +202,7 @@ local function setup_lualine()
         return
     end
 
-    -- Detect OS icon
+    -- 检测 OS 图标
     local os_icon = ''
     local sys = vim.uv.os_uname().sysname
 
@@ -239,10 +225,10 @@ local function setup_lualine()
         end
     end
 
-    -- Transparent Ayu Mirage statusline theme
+    -- 透明 Ayu Mirage 状态栏主题
     local ayu_theme = {
         normal = {
-            a = { fg = '#1F2430', bg = '#FFCC66', gui = 'bold' }, -- accent mode block
+            a = { fg = '#1F2430', bg = '#FFCC66', gui = 'bold' },
             b = { fg = '#73D0FF', bg = 'none' },
             c = { fg = '#5C6773', bg = 'none' },
             x = { fg = '#5C6773', bg = 'none' },
@@ -265,7 +251,6 @@ local function setup_lualine()
         vim.api.nvim_set_hl(0, 'StatusLine', { bg = 'none' })
         vim.api.nvim_set_hl(0, 'StatusLineNC', { bg = 'none' })
 
-        -- Colorful diagnostics counters (Ayu Mirage tones)
         vim.api.nvim_set_hl(0, 'DiagnosticError', { fg = '#F28779', bold = true })
         vim.api.nvim_set_hl(0, 'DiagnosticWarn', { fg = '#FFD580', bold = true })
         vim.api.nvim_set_hl(0, 'DiagnosticInfo', { fg = '#73D0FF', bold = true })
@@ -300,7 +285,7 @@ local function setup_lualine()
             lualine_c = {
                 {
                     'filename',
-                    path = 1, -- 0 = just filename, 1 = relative path, 2 = absolute path
+                    path = 1,
                     symbols = {
                         modified = ' ●',
                         readonly = ' ',
@@ -320,77 +305,11 @@ local function setup_lualine()
     }
 end
 
-local lualine_defer_group = vim.api.nvim_create_augroup('user-lualine-defer', { clear = true })
 vim.api.nvim_create_autocmd('VimEnter', {
     desc = 'Load lualine after startup completes',
-    group = lualine_defer_group,
+    group = vim.api.nvim_create_augroup('user-lualine-defer', { clear = true }),
     once = true,
     callback = function()
         vim.schedule(setup_lualine)
-    end,
-})
-
--- 7. VSCode-style completion behavior (`nvim-cmp`)
--- Browse candidates with <C-n>/<C-p> (highlight only, no insertion);
--- confirm with <CR>; <Tab>/<S-Tab> also navigate. Enter falls back to
--- a normal newline when no candidate is explicitly selected.
-local function setup_cmp_behavior()
-    local ok_cmp, cmp = pcall(require, 'cmp')
-    if not ok_cmp then
-        return
-    end
-
-    cmp.setup {
-        completion = {
-            -- Do not auto-select the first item; user must pick explicitly
-            select = false,
-        },
-        mapping = cmp.mapping.preset.insert {
-            -- <CR>: confirm only when an item is actively selected
-            ['<CR>'] = cmp.mapping(function(fallback)
-                if cmp.visible() and cmp.get_active_entry() then
-                    cmp.confirm {
-                        behavior = cmp.ConfirmBehavior.Replace,
-                        select = false,
-                    }
-                else
-                    fallback()
-                end
-            end, { 'i', 's' }),
-
-            -- <C-n>/<C-p>: browse candidates without modifying the buffer
-            ['<C-n>'] = cmp.mapping.select_next_item {
-                behavior = cmp.SelectBehavior.Select,
-            },
-            ['<C-p>'] = cmp.mapping.select_prev_item {
-                behavior = cmp.SelectBehavior.Select,
-            },
-
-            -- <Tab>/<S-Tab>: same navigation, VSCode-like feel
-            ['<Tab>'] = cmp.mapping(function(fallback)
-                if cmp.visible() then
-                    cmp.select_next_item { behavior = cmp.SelectBehavior.Select }
-                else
-                    fallback()
-                end
-            end, { 'i', 's' }),
-            ['<S-Tab>'] = cmp.mapping(function(fallback)
-                if cmp.visible() then
-                    cmp.select_prev_item { behavior = cmp.SelectBehavior.Select }
-                else
-                    fallback()
-                end
-            end, { 'i', 's' }),
-        },
-    }
-end
-
-local cmp_defer_group = vim.api.nvim_create_augroup('user-cmp-behavior', { clear = true })
-vim.api.nvim_create_autocmd('VimEnter', {
-    desc = 'Apply VSCode-style completion mappings after startup',
-    group = cmp_defer_group,
-    once = true,
-    callback = function()
-        vim.schedule(setup_cmp_behavior)
     end,
 })

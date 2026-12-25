@@ -1,3 +1,4 @@
+-- 运行时为 LuaJIT、库为 Neovim runtime、`vim` 为全局、关闭遥测
 ---@type vim.lsp.Config
 return {
     cmd = {
@@ -11,9 +12,11 @@ return {
             runtime = { version = 'LuaJIT' },
             format = { enable = true },
             workspace = {
-                library = vim.api.nvim_get_runtime_file("", true),
+                library = vim.api.nvim_get_runtime_file('', true),
                 checkThirdParty = false,
             },
+            diagnostics = { globals = { 'vim' } },
+            telemetry = { enable = false },
         },
     },
 }
