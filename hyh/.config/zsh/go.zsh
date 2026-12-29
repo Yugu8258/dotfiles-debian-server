@@ -1,4 +1,3 @@
-# ~/.config/zsh/go.zsh
 # Go environment (versions managed by goenv)
 
 export GOENV_ROOT="$HOME/.goenv"
