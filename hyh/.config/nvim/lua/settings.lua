@@ -65,7 +65,7 @@ vim.api.nvim_create_autocmd('OptionSet', {
     group = transparent_group,
     pattern = 'background',
     nested = true,
-    command = 'colorscheme ayu',
+    command = 'colorscheme ayu-mirage',
 })
 
 -- cmdheight=0 时没有 "recording @q" 提示, 改在状态栏显示
