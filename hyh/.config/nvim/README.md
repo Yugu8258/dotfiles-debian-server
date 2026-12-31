@@ -53,7 +53,8 @@
 | `gm` | 安静运行 `:make`，有错打开 quickfix |
 | `<leader>i` | 切换替代词/运算符（true/false、==/!= 等） |
 | `<leader>-` | 打开父目录（oil 浮窗） |
-| `<leader>pf` | 查找文件（telescope） |
+| `<leader>fp` | 查找文件（telescope） |
+| `<leader>fg` | 查找Git文件（telescope） |
 | `<leader>ff` | 实时 grep |
 | `<leader><leader>` | 查找已打开 buffer |
 | `<leader>sh` | 搜索 help |
